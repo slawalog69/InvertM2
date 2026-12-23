@@ -6,6 +6,6 @@ SHELL = cmd.exe
 
 # Add inputs and outputs from these tool invocations to the build variables 
 CMD_SRCS += \
-../cmd/28062_app.cmd 
+../cmd/28062_RAM_lnk.cmd 
 
 

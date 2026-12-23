@@ -24,7 +24,7 @@ ORDERED_OBJS += \
 "./src/main.obj" \
 "./src/state.obj" \
 "./src/tables.obj" \
-"../cmd/28062_app.cmd" \
+"../cmd/28062_RAM_lnk.cmd" \
 "../device/F2806x_Headers_nonBIOS.cmd" \
 $(GEN_CMDS__FLAG) \
 -llibc.a \

@@ -248,6 +248,8 @@ static void App_InitPie(void)
     DINT;                                      // запрет прерываний на время setup
 
     InitPieCtrl();                             // TI (PIECTRL, очистка IER/PIEIER)
+    IER = 0x0000;
+    IFR = 0x0000;
     InitPieVectTable();                        // TI (заполнение PIE RAM векторами)
 
     EALLOW;
@@ -257,6 +259,7 @@ static void App_InitPie(void)
     PieCtrlRegs.PIEIER1.bit.INTx1 = 1;         // разрешить INT1.1 (ADCINT1)
     IER |= M_INT1;                             // разрешить группу 1 на CPU
     EINT;                                      // глобальное разрешение
+    ERTM;          					   // Enable Global realtime interrupt DBGM
 }
 
 //==============================================================================
@@ -269,19 +272,23 @@ void main(void)
     //--- Инициализация (прерывания запрещены) ---
     InitSystem();                              // клоки 90 МГц, периферия, калибровка
     App_InitGpio();
-    MemCopy(&RamfuncsLoadStart, &RamfuncsLoadEnd, &RamfuncsRunStart);
+    // MemCopy(&RamfuncsLoadStart, &RamfuncsLoadEnd, &RamfuncsRunStart);
     InitFlash();                               // wait-states флеша + ramfuncs активны
-    Foc_Init();
-    State_Init();
-    App_InitEPwm();                            // ШИМ стоит (ключи закрыты)
+    // Foc_Init();
+    // State_Init();
+    // App_InitEPwm();                            // ШИМ стоит (ключи закрыты)
     App_InitAdc();
-  if(  Can_Init() != 0) {
-    // error ini CAN
-    #ifndef DEBUG_W_OUT_CAN  
-       while(1){};
-    #endif
-  };
+//   if(  Can_Init() != 0) {
+//     // error ini CAN
+//     #ifndef DEBUG_W_OUT_CAN  
+//        while(1){};
+//     #endif
+//   };
     App_InitPie();                             // после этого работает FocIsr @10кГц
+
+    while(1){
+
+    };
 
     State_SetMode(MODE_OFF);
 
